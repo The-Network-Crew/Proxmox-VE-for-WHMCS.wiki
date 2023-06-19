@@ -10,6 +10,7 @@ This wiki aims to explain some of the more specific requirements to get it worki
 4. WHMCS & Proxmox must be Subdomains of 1x Domain
 5. Proxmox Server IPv4 needs FCrDNS for Cookie
 6. WHMCS Service ID (DB primary key) > 100
+7. 2-level TLD Domains need code amended
 
 Please consider factors such as public-to-private (WHMCS-to-Proxmox) integration and the inherent risks it carries, as well as Cyber Security factors such as anti-CSRF limitations (same-domain services due to same-domain cookie) and upstream limitations. 
 
@@ -56,3 +57,9 @@ If you don't wish to leverage the functionality, you should leave the VNC Secret
 If you have not sold/given enough WHMCS Services for the Primary Key in your tblhosting table to be >100 then you will not have success trying to do anything with those services over the Proxmox API, as they reserve 0-100 for internal purposes to protect the system. 
 
 You'd have to create dummy/fake/cancelled services to make up the difference, and then you will be sorted.
+
+## 7. 2-level TLD Domains need code amended
+
+To obtain the domain-only (no subdomains) variable to set the Cookie (PVEAuthCookie) for VNC access, we use some regex to remove the subdomain parts, however this simple logic doesn't support 2-level Domains (ie. com.au or co.uk) so you would need to amend the novnc_router.php file to cater to your needs. 
+
+There are regex syntax generators online that can assist with this, in your testing environment.
