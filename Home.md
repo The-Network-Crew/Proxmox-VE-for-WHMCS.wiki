@@ -29,7 +29,9 @@ The server in WHMCS needs to be root-level, or hold sufficient segregated privil
 
 ## 3. Module also needs a vnc user on PVE for Console
 
-Once everything is configured, you also need to follow the instructions below to create a restricted 'vnc' user in Proxmox VE itself. This is only used for allowing end users to proxy their console to the Client Area via noVNC. To facilitate the web socket (WSS) connection to the VNC tunnel/proxy, the password for the resulting user must be configured in WHMCS Admin > Modules > Proxmox VE for WHMCS > Module Config > VNC Secret.
+Once everything is configured, you also need to follow the instructions below to create a restricted 'vnc' user in Proxmox VE itself. This is only used for allowing end users to proxy their console to the Client Area via noVNC. 
+
+To facilitate the web socket (WSS) connection to the VNC tunnel/proxy, the password for the resulting user must be configured in WHMCS Admin > Modules > Proxmox VE for WHMCS > Module Config > VNC Secret.
 
 1. Create User Group "VNC" via PVE > Datacenter / Permissions / Group
 2. Create new User "vnc" > Datacenter / Permissions / Users - select Group: "VNC", Realm: pve
